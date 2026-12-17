@@ -34,7 +34,12 @@ When a new REST API project is created, verify that:
 - Any new Policy project contains the required metadata files.
 
 ### ISO8583 resources
-- For ISO8583 or ISO message work, the project `Resources` folder contains `ISO8583_1987_Unpacked.xsd`, `ISO8583Format.xsd`, and `ISO8583Types.xsd` copied unchanged from [`skills/shared/iso8583-resources/Resources`](iso8583-resources/Resources).
+- For ISO8583 or ISO message work, the ACE project root contains these schemas, copied in order from [`skills/shared/iso8583-resources`](iso8583-resources):
+  1. `ISO8583Format.xsd`
+  2. `ISO8583Types.xsd`
+  3. `ISO8583_1987_Unpacked.xsd`
+- `ISO8583Format.xsd` and `ISO8583Types.xsd` are unchanged from their FlowPilot references.
+- The project copy of `ISO8583_1987_Unpacked.xsd` differs from its FlowPilot reference only in the two `schemaLocation` values, which point to sibling files `ISO8583Format.xsd` and `ISO8583Types.xsd`.
 
 ### Message flow nodes
 - Every message flow node uses a validated `xmi:type`.

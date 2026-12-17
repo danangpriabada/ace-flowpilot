@@ -5,10 +5,12 @@ This document defines the required structure for IBM App Connect Enterprise (ACE
 
 ## ISO8583 Resources
 
-When a request mentions ISO8583 or asks to create or modify an ISO message, ensure the ACE project's `Resources` folder contains these three schemas. Copy them unchanged from the checked-in references under [`skills/shared/iso8583-resources/Resources`](iso8583-resources/Resources):
-- `Resources/ISO8583_1987_Unpacked.xsd`
-- `Resources/ISO8583Format.xsd`
-- `Resources/ISO8583Types.xsd`
+When a request mentions ISO8583 or asks to create or modify an ISO message, ensure the ACE project root contains these three schemas. Copy them from the checked-in references under [`skills/shared/iso8583-resources`](iso8583-resources), in this order:
+1. `ISO8583Format.xsd`
+2. `ISO8583Types.xsd`
+3. `ISO8583_1987_Unpacked.xsd`
+
+The first two project files, `ISO8583Format.xsd` and `ISO8583Types.xsd`, must remain byte-for-byte identical to their FlowPilot references. The project copy of `ISO8583_1987_Unpacked.xsd` must also match its FlowPilot reference except for the two `schemaLocation` values, which must point to the neighboring root files `ISO8583Format.xsd` and `ISO8583Types.xsd`. Keep all checked-in reference files unchanged.
 
 ## When to Create an Application Project
 - If the user asks for a message flow, ESQL file, map, or related ACE Toolkit artifact and does not specify an existing Application project, create a new Application project.
