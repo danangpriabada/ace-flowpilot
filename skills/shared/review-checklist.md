@@ -33,6 +33,9 @@ When a new REST API project is created, verify that:
 ### Project metadata — Policy projects
 - Any new Policy project contains the required metadata files.
 
+### ISO8583 resources
+- For ISO8583 or ISO message work, the project `Resources` folder contains `ISO8583_1987_Unpacked.xsd`, `ISO8583Format.xsd`, and `ISO8583Types.xsd` copied unchanged from [`skills/shared/iso8583-resources/Resources`](iso8583-resources/Resources).
+
 ### Message flow nodes
 - Every message flow node uses a validated `xmi:type`.
 - HTTP Input and HTTP Reply nodes use `ComIbmWSInput.msgnode` and `ComIbmWSReply.msgnode` — **not** `ComIbmHTTPInput` or `ComIbmHTTPReply`.

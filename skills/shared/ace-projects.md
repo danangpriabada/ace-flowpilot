@@ -3,6 +3,13 @@
 ## Purpose
 This document defines the required structure for IBM App Connect Enterprise (ACE) Toolkit Application and REST API projects. ACE Toolkit also supports Integration Service projects, which are outside the scope of this guide.
 
+## ISO8583 Resources
+
+When a request mentions ISO8583 or asks to create or modify an ISO message, ensure the ACE project's `Resources` folder contains these three schemas. Copy them unchanged from the checked-in references under [`skills/shared/iso8583-resources/Resources`](iso8583-resources/Resources):
+- `Resources/ISO8583_1987_Unpacked.xsd`
+- `Resources/ISO8583Format.xsd`
+- `Resources/ISO8583Types.xsd`
+
 ## When to Create an Application Project
 - If the user asks for a message flow, ESQL file, map, or related ACE Toolkit artifact and does not specify an existing Application project, create a new Application project.
 - If the user does not provide a project name, use the message flow name without the `.msgflow` extension.
