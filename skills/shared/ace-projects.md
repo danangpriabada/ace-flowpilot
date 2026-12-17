@@ -12,6 +12,8 @@ When a request mentions ISO8583 or asks to create or modify an ISO message, ensu
 
 The first two project files, `ISO8583Format.xsd` and `ISO8583Types.xsd`, must remain byte-for-byte identical to their FlowPilot references. The project copy of `ISO8583_1987_Unpacked.xsd` must also match its FlowPilot reference except for the two `schemaLocation` values, which must point to the neighboring root files `ISO8583Format.xsd` and `ISO8583Types.xsd`. Keep all checked-in reference files unchanged.
 
+For the request/response mapping between JSON, `XMLNSC.isomsg`, DFDL, and the core system, follow [`skills/shared/iso8583-flow-pattern.md`](iso8583-flow-pattern.md).
+
 ## When to Create an Application Project
 - If the user asks for a message flow, ESQL file, map, or related ACE Toolkit artifact and does not specify an existing Application project, create a new Application project.
 - If the user does not provide a project name, use the message flow name without the `.msgflow` extension.

@@ -50,6 +50,12 @@ For example:
 - HTTP Input nodes require a URLSpecifier whose value starts with a leading `/` character
 If the flow includes a Compute node that reads from a specific input domain (XMLNSC, JSON, etc.), the upstream Input node's `messageDomainProperty` must be set to that domain.
 
+## MQ operational policy references
+- If an MQ node references an operational policy, check that a Policy project contains a resource with the required name and policy type, and that the node reference matches it.
+- If the required policy does not exist, create it using the known connection configuration. Do not invent values for missing connection parameters; report which values are needed.
+- Ensure the policy is included in the BAR deployment or deployed to the same Integration Server before the flow that references it.
+- Use [`policy-projects.md`](policy-projects.md) for Policy project structure and [`review-checklist.md`](review-checklist.md) for final verification.
+
 ## Message Flow naming conventions
 - Message Flow names must be unique within an integration server.
 - Message Flow node names must be unique within the flow, even across node types, so for example two MQOutput nodes within the same flow each need their own name and as another example you cannot name two nodes of different types such as a Compute node and a JavaCompute node with the same name in the same message flow.

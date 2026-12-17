@@ -4,10 +4,10 @@
 This document defines the required structure for IBM App Connect Enterprise (ACE) Policy projects.
 
 ## When to use
-Use this document when a connector node requires a policy project or when reviewing existing ACE Policy project scaffolding.
+Use this document when a connector or MQ node requires an operational policy, or when reviewing existing ACE Policy project scaffolding.
 
 ## When to create a Policy project
-- Create a Policy project when a connector node requires a policy and the user has not identified an existing suitable Policy project.
+- Create a Policy project when a connector or MQ node requires a policy and the user has not identified an existing suitable Policy project.
 - Policy files must be created in a Policy project, not in an Application project.
 
 ## Required project files
@@ -63,6 +63,8 @@ The `policy.descriptor` file must exist in the project root and use the validate
 ## Validation
 - Validate policy XML structure using the Policy schema for the applicable ACE version.
 - For schema locations, refer to [`skills/shared/ace-versions.md`](ace-versions.md).
+- For an operational policy referenced by an MQ node, confirm the policy resource name and type match the node reference, and include the policy in the BAR deployment or deploy it to the same Integration Server before the flow.
+- If required connection parameters are unknown, identify the missing values rather than inventing policy configuration.
 
 ## Related files
 - [`skills/shared/ace-versions.md`](ace-versions.md)

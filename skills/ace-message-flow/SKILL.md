@@ -28,6 +28,7 @@ Use this skill when the user asks to create or modify ACE Toolkit `.msgflow` fil
 - Do not invent `xmi:type` values or namespace prefixes.
 - Validate node types using the ACE version guidance and shared node type reference.
 - Ask for missing required node values when there is no obvious safe default.
+- If an MQ node references an operational policy, verify that the matching Policy project and policy resource exist and are included in the deployment with the flow; do not invent unknown connection parameters.
 - Do not use this skill alone when the request also requires Compute node implementation.
 - If the request includes Compute node ESQL creation or modification, also use [`skills/ace-esql/SKILL.md`](../ace-esql/SKILL.md) and apply its guidance for the `.esql` artifact.
 

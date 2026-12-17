@@ -40,6 +40,7 @@ Use this skill when the user asks to create or modify `.esql` files for ACE Comp
 - Create JSON scalar values with `SET` assignments rather than by inventing typed scalar nodes.
 - Do not describe ACE ESQL fixes as replacing "SQL-like syntax" when the original syntax is valid ACE ESQL.
 - For XMLNSC-to-JSON transformations, follow [`skills/shared/esql-guidelines.md`](../shared/esql-guidelines.md) exactly.
+- For ISO8583 request/response flows that map JSON to `XMLNSC.isomsg`, serialize through DFDL, and map DFDL responses back to JSON, follow [`skills/shared/iso8583-flow-pattern.md`](../shared/iso8583-flow-pattern.md).
 - For XMLNSC repeating elements, map every repeating element to a JSON array; do not flatten repeated values into concatenated strings.
 - For XMLNSC-to-JSON array traversal, use `DECLARE ... REFERENCE TO ...[1]` with `WHILE LASTMOVE(...)` and `MOVE ... NEXTSIBLING NAME '...'` rather than `FOR ... AS path[] DO`. `FOR` is valid ESQL and traverses XMLNSC repeating elements correctly, so do not flag or rewrite an existing `FOR` loop. When the repeating elements are namespace-qualified, add the `NAMESPACE` clause (`MOVE ... NEXTSIBLING NAMESPACE ns NAME '...'`): without it, `NAME` matches only elements in no namespace, and the loop stops early.
 - Before populating any JSON array, create it explicitly with `CREATE FIELD ... IDENTITY (JSON.Array)`.

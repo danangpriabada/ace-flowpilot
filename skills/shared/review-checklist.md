@@ -11,6 +11,8 @@ Use this checklist after generating or updating ACE artifacts and before finaliz
 ### Artifact correctness
 - The correct artifact type was created.
 - The generated files were placed in the correct project type.
+- Every metadata object and resource reference required by the ACE artifact model is present, initialized, and points to an available resource. Use a similar working artifact as the reference for required metadata; missing or invalid references can prevent Toolkit saves, including triggering `Save All` `NullPointerException` failures.
+- Any referenced graphical metadata resources, such as `colorGraphic16` or `colorGraphic32` assets, resolve to available resources.
 
 ### Project metadata — Application projects
 When a new Application project is created, **all four of the following files must be present in the output** — not described in prose, actually created:
@@ -32,6 +34,11 @@ When a new REST API project is created, verify that:
 
 ### Project metadata — Policy projects
 - Any new Policy project contains the required metadata files.
+
+### MQ operational policies
+- If an MQ node references an operational policy, the matching resource name and policy type exist in an ACE Policy project, and the node reference matches them.
+- The policy is included in the BAR deployment or deployed to the same Integration Server before the flow that uses it.
+- If required connection parameters are unknown, report the missing values instead of inventing configuration.
 
 ### ISO8583 resources
 - For ISO8583 or ISO message work, the ACE project root contains these schemas, copied in order from [`skills/shared/iso8583-resources`](iso8583-resources):
