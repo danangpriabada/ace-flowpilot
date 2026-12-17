@@ -1,8 +1,7 @@
-# ACE Toolkit Projects: Application Projects, REST API Projects and Integration Service Projects
+# ACE Toolkit Projects: Application and REST API Projects
 
 ## Purpose
-This document defines the required structure for IBM App Connect Enterprise (ACE) Toolkit projects.
-There are three types of Toolkit projects which can be used to hold message flows: Application Projects, REST API Projects and Integration Service Projects
+This document defines the required structure for IBM App Connect Enterprise (ACE) Toolkit Application and REST API projects. ACE Toolkit also supports Integration Service projects, which are outside the scope of this guide.
 
 ## When to Create an Application Project
 - If the user asks for a message flow, ESQL file, map, or related ACE Toolkit artifact and does not specify an existing Application project, create a new Application project.

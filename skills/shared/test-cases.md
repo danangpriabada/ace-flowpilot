@@ -41,8 +41,6 @@ NodeSpy spy = new NodeSpy(ref);
 - Names are the node LABELS in the flow, including spaces. Read them from the `.msgflow` / `.subflow` XML source file. Do not guess.
 - Terminal names (such as `in`, `out`, `out1`, `failure`, ...) also come from the flow XML. When creating ACE Test Cases for a message flow node, you can extract the input and output terminal names from the `<connections>` elements of the .msgflow. Tests should asset on every wired output terminal, and the terminal names must come only from the msgflow xml.
 
-
-
 ## How to define the input and output data for an ACE Test Case
 
 Use a recorded message assembly file (with the `.mxml` extension) when:

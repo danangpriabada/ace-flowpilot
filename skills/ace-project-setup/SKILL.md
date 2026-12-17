@@ -16,10 +16,10 @@ Use this skill when the user asks to create or modify ACE Toolkit Application, R
 1. [`skills/shared/skill-composition.md`](../shared/skill-composition.md)
 2. [`skills/shared/ace-versions.md`](../shared/ace-versions.md)
 3. [`skills/shared/ace-projects.md`](../shared/ace-projects.md)
-4. [`skills/shared/policy-projects.md`](../shared/policy-projects.md)
-5. [`skills/shared/review-checklist.md`](../shared/review-checklist.md)
-6. [`skills/shared/esql-guidelines.md`](../shared/esql-guidelines.md)
-7. [`skills/shared/java-guidelines.md`](../shared/java-guidelines.md)
+4. [`skills/shared/review-checklist.md`](../shared/review-checklist.md)
+5. [`skills/shared/policy-projects.md`](../shared/policy-projects.md) when creating or modifying a Policy project.
+6. [`skills/shared/esql-guidelines.md`](../shared/esql-guidelines.md) when creating or modifying ESQL or XMLNSC-to-JSON transformation logic.
+7. [`skills/shared/java-guidelines.md`](../shared/java-guidelines.md) when creating or modifying JavaCompute implementation.
 
 ## Critical rules
 - Create the correct ACE Toolkit project type for the requested task.

@@ -4,7 +4,7 @@
 This document defines how ACE skills must be combined when a request spans multiple artifact types.
 
 ## Routing by requested artifact
-- Use [`skills/ace-project-setup/SKILL.md`](../ace-project-setup/SKILL.md) when the requested work includes Application or Policy project scaffolding.
+- Use [`skills/ace-project-setup/SKILL.md`](../ace-project-setup/SKILL.md) when the requested work includes Application, REST API, or Policy project scaffolding.
 - Use [`skills/ace-message-flow/SKILL.md`](../ace-message-flow/SKILL.md) when the requested work includes non-connector ACE Toolkit `.msgflow` files.
 - Use [`skills/ace-connector-flows/SKILL.md`](../ace-connector-flows/SKILL.md) when the requested work includes connector-specific message flow nodes.
 - Use [`skills/ace-esql/SKILL.md`](../ace-esql/SKILL.md) when the requested work includes `.esql` files, Compute node logic, or XMLNSC-to-JSON transformation logic.

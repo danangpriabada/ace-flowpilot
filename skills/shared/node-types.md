@@ -15,7 +15,6 @@ This document contains the canonical mapping from ACE node names to the `xmi:typ
 - Do not rely on old example `.msgflow` files as the source of truth.
 - Before writing any node into a `.msgflow` look up its `xsd:complexType` in `MessageFlow.xsd` to identify all xsd:attribute ref entries and their `use="required"` or `use="optional"` status, correct attribute names, and default values. Do not assume attribute names; derive them from the schema.
 
-
 ### Location of MessageFlow.xsd and MessageFlowUI.xsd
 - MessageFlow.xsd and MessageFlowUI.xsd are schemas provided as part of the ACE product install that can help you use correct syntax when creating `.msgflow` files
 - The XSD files can be found in the ACE installation at `<ACE Install Location>/common/schemas/MessageFlow'
@@ -23,7 +22,6 @@ This document contains the canonical mapping from ACE node names to the `xmi:typ
 - For example the location within the default install location on Linux is `/opt/IBM/ace-13.0.M.F/common/schemas/MessageFlow` where M represents the ACE Modification release number and F represents the ACE Fixpack release number such as `13.0.9.0` In general pick the latest available release, and therefore the directory with the highest available number M.
 - For example the location within the default install location on MacOS is `/Applications/IBM App Connect Enterprise 13.0.M.F/common/schemas/MessageFlow` where M represents the ACE Modification release number and F represents the ACE Fixpack release number such as `13.0.9.0` In general pick the latest available release, and therefore the directory with the highest available number M.
 - If you do not have access to the XSD files you should ask the user to provide them from the above location.
-
 
 ### Finding Unknown Property Names
 When you encounter a message flow node property name that you don't recognize you can try to work out the property name using two xsd files within the ACE product installation:
@@ -484,4 +482,3 @@ Some older connector styles use `connectorName` instead of `applicationConnector
 - Zoho Inventory → [`skills/shared/connectors/zohoinventory.md`](connectors/zohoinventory.md)
 - Zoho Recruit → [`skills/shared/connectors/zohorecruit.md`](connectors/zohorecruit.md)
 - z/OS Connect → [`skills/shared/connectors/zosconnect.md`](connectors/zosconnect.md)
-

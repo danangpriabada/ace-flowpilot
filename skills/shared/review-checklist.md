@@ -20,7 +20,15 @@ When a new Application project is created, **all four of the following files mus
 eclipse.preferences.version=1
 encoding/<project>=UTF-8
 ```
+- `application.descriptor` in the project root.
 - The `.msgflow` file(s) requested by the user.
+
+### Project metadata — REST API projects
+When a new REST API project is created, verify that:
+- `openapi.json` (or the requested `swagger.json`) defines the API operations and their unique `operationId` values.
+- `restapi.descriptor` contains a matching operation entry for every `operationId`, with the corresponding `<operationId>.subflow` implementation.
+- A subflow exists for every operation, and any subflow containing a Compute node has a corresponding `.esql` file with a matching module name.
+- The project includes the required `.project`, `.settings/org.eclipse.core.resources.prefs`, `restapi.descriptor`, and `gen/<ProjectName>.msgflow` files.
 
 ### Project metadata — Policy projects
 - Any new Policy project contains the required metadata files.
@@ -37,11 +45,11 @@ encoding/<project>=UTF-8
 
 ### ESQL correctness
 - No direct cross-domain tree assignment (`SET OutputRoot.JSON.Data = InputRoot.XMLNSC.*`) — this produces duplicate keys for repeated elements.
-- A repeatability table was built for every element at every nesting depth before writing code. Every element that can repeat is mapped to a `JSON.Array`, not a scalar.
-- Every repeating element is iterated with `DECLARE ... REFERENCE TO [1]` + `WHILE LASTMOVE` + `MOVE ... NEXTSIBLING NAME`, with a `NAMESPACE` clause when the element is namespace-qualified. An existing `FOR ... AS ...[] DO` loop is valid and is not a defect.
-- Every JSON array is declared with `CREATE FIELD ... IDENTITY (JSON.Array)` before being populated.
-- Every JSON array object is created with `CREATE LASTCHILD ... TYPE Name` before its fields are assigned.
-- Every scalar read from the XMLNSC tree uses `FIELDVALUE()`.
+- For transformations that build JSON from repeated input, build a repeatability table for the input elements that are mapped to JSON; map every repeating element to a `JSON.Array`, not a scalar.
+- In those transformations, iterate repeating elements with `DECLARE ... REFERENCE TO [1]` + `WHILE LASTMOVE` + `MOVE ... NEXTSIBLING NAME`, with a `NAMESPACE` clause when the element is namespace-qualified. An existing `FOR ... AS ...[] DO` loop is valid and is not a defect.
+- In those transformations, declare every JSON array with `CREATE FIELD ... IDENTITY (JSON.Array)` before populating it.
+- In those transformations, create every JSON array object with `CREATE LASTCHILD ... TYPE Name` before assigning its fields.
+- Every scalar leaf read from any message domain tree (including XMLNSC, JSON, and MRM) uses `FIELDVALUE()`.
 - Output domain is initialised with `CREATE LASTCHILD OF OutputRoot DOMAIN 'JSON'` + `CREATE FIELD OutputRoot.JSON.Data` — not `SET OutputRoot.JSON.Data = NULL`.
 - `CREATE OUTPUTROOT DOMAIN(...)` does not appear anywhere — it is not valid ACE ESQL syntax.
 - There is no such built-in ESQL function named `RANDOM` although there is a built-in function named `RAND`
@@ -52,7 +60,7 @@ encoding/<project>=UTF-8
 ### Final response
 - Version-specific assumptions were either confirmed or clearly stated.
 - The final response includes a concise summary of what was created.
-- If a new Application project was created, include the ACE Toolkit import guidance.
+- If a new Application or REST API project was created, include the ACE Toolkit import guidance.
 
 ## Related files
 - [`skills/shared/ace-projects.md`](ace-projects.md)

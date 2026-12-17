@@ -23,7 +23,6 @@ An ACE Test project must contain:
 - a `testproject.descriptor` file in the project root
 - a `.classpath` file in the project root
 
-
 ## `.project` requirements
 
 **Use the following example `.project` file.** Replace `<ProjectName>` with the actual project folder name. Do not add, remove, or modify any `<nature>` entries — the file must contain exactly the natures shown and no others.
