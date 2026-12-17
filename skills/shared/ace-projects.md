@@ -195,7 +195,7 @@ An ACE Toolkit REST API project must contain:
 
 ## `.project` File Requirements for a REST API project
 
-**Use the following example `.project` file.** Replace `<ProjectName>` with the actual project folder name. Do not add, remove, or modify any `<nature>` entries — the file must contain exactly the two natures shown and no others.
+**Use the following example `.project` file.** Replace `<ProjectName>` with the actual project folder name. Keep exactly the three `<nature>` entries shown below; do not add or remove entries.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>

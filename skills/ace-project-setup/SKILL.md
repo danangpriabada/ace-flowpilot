@@ -1,12 +1,12 @@
 ---
 name: ace-project-setup
-description: Use when the user wants to create IBM App Connect Enterprise Toolkit application or policy project scaffolding with the correct Eclipse metadata and descriptors.
+description: Use when the user wants to create IBM App Connect Enterprise Toolkit Application, REST API, or Policy project scaffolding with the correct Eclipse metadata and descriptors.
 ---
 
 # ACE Project Setup Skill
 
 ## Purpose
-Use this skill when the user asks to create or modify ACE Toolkit Application projects or Policy projects.
+Use this skill when the user asks to create or modify ACE Toolkit Application, REST API, or Policy projects.
 
 ## When not to use this skill
 - If the main request is to implement message flow logic, use [`skills/ace-message-flow/SKILL.md`](../ace-message-flow/SKILL.md) or [`skills/ace-connector-flows/SKILL.md`](../ace-connector-flows/SKILL.md).
@@ -25,6 +25,7 @@ Use this skill when the user asks to create or modify ACE Toolkit Application pr
 - Create the correct ACE Toolkit project type for the requested task.
 - Do not omit required Eclipse metadata files.
 - Use the validated `.project`, `.settings`, and descriptor structures from the shared guidance.
+- For an exposed REST API, create a REST API project with an OpenAPI or Swagger definition and the matching implementation artifacts described in `skills/shared/ace-projects.md`.
 - If the request also includes message flow or Compute implementation work, continue with the relevant implementation skill after establishing the required project scaffolding.
 - If version-specific behavior matters and the ACE version is not known, ask the user.
 - If creating a Shared Library with subflows: subflows are placed in a named subdirectory (broker schema), NOT in the project root
@@ -34,4 +35,4 @@ Use this skill when the user asks to create or modify ACE Toolkit Application pr
 ## Output requirements
 - Create or update the requested project scaffolding artifacts.
 - Provide a concise summary of what was created or changed.
-- If a new Application project was created, include the ACE Toolkit import guidance.
+- If a new Application or REST API project was created, include the ACE Toolkit import guidance from `skills/shared/ace-projects.md`.
