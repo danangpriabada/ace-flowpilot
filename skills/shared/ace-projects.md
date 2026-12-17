@@ -14,6 +14,10 @@ The first two project files, `ISO8583Format.xsd` and `ISO8583Types.xsd`, must re
 
 For the request/response mapping between JSON, `XMLNSC.isomsg`, DFDL, and the core system, follow [`skills/shared/iso8583-flow-pattern.md`](iso8583-flow-pattern.md).
 
+## XML project-name placeholders
+
+In XML examples, use the literal text `PROJECT_NAME` as the project-name placeholder. Replace it once with the exact project folder name. For example, `<name>PROJECT_NAME</name>` becomes `<name>HelloNameAPI</name>`. Do not put the project name inside angle brackets or treat it as an XML element. After substitution, output the final XML without repeating the placeholder explanation.
+
 ## When to Create an Application Project
 - If the user asks for a message flow, ESQL file, map, or related ACE Toolkit artifact and does not specify an existing Application project, create a new Application project.
 - If the user does not provide a project name, use the message flow name without the `.msgflow` extension.
@@ -29,14 +33,14 @@ An ACE Toolkit Application project must contain:
 
 ## `.project` File Requirements for an Application project
 - Below is an example `.project` file
-- Replace `<ProjectName>` with the actual project folder name. 
+- Replace `PROJECT_NAME` with the actual project folder name.
 - If the Application project needs to reference a shared library  (for example named `ExampleSharedLibrary`) then you must add content within the `<projects>` element like this: `<project>ExampleSharedLibrary</project>`
 - Do not add, remove, or modify any `<nature>` entries — the file must contain exactly the two natures shown and no others.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <projectDescription>
-	<name><ProjectName></name>
+	<name>PROJECT_NAME</name>
 	<comment></comment>
 	<projects>
 	</projects>
@@ -197,20 +201,20 @@ An ACE Toolkit REST API project must contain:
 - a `.settings/org.eclipse.core.resources.prefs` file
 - a `restapi.descriptor` file in the project root
 - an `openapi.json` file in the project root (or alternatively if requested a `swagger.json` )
-- a `gen/<RESTAPIProjectName>.msgflow` file where <RESTAPIProjectName> is the name of the REST API Project
-- a `<operationId>.subflow` file for each operation defined in the REST API  (operations are either defined in openapi.json or swagger.json). The name of the subflow file should match the name of the operationId and the file extension should be .subflow
+- a `gen/PROJECT_NAME.msgflow` file where `PROJECT_NAME` is the name of the REST API project
+- an `OPERATION_ID.subflow` file for each operation defined in the REST API (operations are defined in `openapi.json` or `swagger.json`). The subflow filename must match the operation's `operationId` and use the `.subflow` extension.
 - IF a REST API project contains a `.subflow` file that contains a Compute node then you MUST also create a corresponding `.esql` file with matching module name. Do not create subflows with Compute nodes without also creating their ESQL implementations.
 
 **Every one of these files must be created as explicit file output.** Do not describe the project structure in prose and omit any of them. If a file is listed here and not present in the output, the project is incomplete.
 
 ## `.project` File Requirements for a REST API project
 
-**Use the following example `.project` file.** Replace `<ProjectName>` with the actual project folder name. Keep exactly the three `<nature>` entries shown below; do not add or remove entries.
+**Use the following example `.project` file.** Replace `PROJECT_NAME` with the actual project folder name. Keep exactly the three `<nature>` entries shown below; do not add or remove entries.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <projectDescription>
-	<name><ProjectName></name>
+	<name>PROJECT_NAME</name>
 	<comment></comment>
 	<projects>
 	</projects>
@@ -343,13 +347,13 @@ encoding/<project>=UTF-8
 ```
 
 ## `restapi.descriptor` Requirements for a REST API project
-** Use the following complete `restapi.descriptor` in the project root ** Replace `<ProjectName>` with the actual project folder name.
+**Use the following complete `restapi.descriptor` in the project root.** Replace `PROJECT_NAME` with the actual project folder name.
 - For each operation in a REST API you must add an associated `ns2:operations` element.
   - For example for an operation named `createWidget` you must add `<ns2:operation name="createWidget" implementation="createWidget.subflow"/>`
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<ns2:restapiDescriptor xmlns="http://com.ibm.etools.mft.descriptor.base" xmlns:ns2="http://com.ibm.etools.mft.descriptor.restapi" definitionType="openapi_3" definitionFile="openapi.json" implementation="gen/<ProjectName>.msgflow" https="false" definitionWithExtRef="false" faultFormat="JSON">
+<ns2:restapiDescriptor xmlns="http://com.ibm.etools.mft.descriptor.base" xmlns:ns2="http://com.ibm.etools.mft.descriptor.restapi" definitionType="openapi_3" definitionFile="openapi.json" implementation="gen/PROJECT_NAME.msgflow" https="false" definitionWithExtRef="false" faultFormat="JSON">
     <ns2:operations/>
     <ns2:errorHandlers/>
 </ns2:restapiDescriptor>
@@ -385,12 +389,12 @@ An ACE Toolkit Static Library project must contain:
 
 ## `.project` File Requirements for a Shared Library project
 
-**Use the following example `.project` file.** Replace `<ProjectName>` with the actual project folder name. Do not add, remove, or modify any `<nature>` entries — the file must contain exactly the three natures shown and no others.
+**Use the following example `.project` file.** Replace `PROJECT_NAME` with the actual project folder name. Do not add, remove, or modify any `<nature>` entries — the file must contain exactly the three natures shown and no others.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <projectDescription>
-	<name><ProjectName></name>
+	<name>PROJECT_NAME</name>
 	<comment></comment>
 	<projects>
 	</projects>
@@ -532,7 +536,7 @@ encoding/<project>=UTF-8
 ```
 
 ## `library.descriptor` Requirements for a Shared Library project
-** Use the following complete `library.descriptor` in the project root ** Replace `<ProjectName>` with the actual project folder name.
+**Use the following complete `library.descriptor` in the project root.**
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -543,12 +547,12 @@ encoding/<project>=UTF-8
 
 ## `.project` File Requirements for a Static Library project
 
-**Use the following example `.project` file.** Replace `<ProjectName>` with the actual project folder name. Do not add, remove, or modify any `<nature>` entries — the file must contain exactly the two natures shown and no others.
+**Use the following example `.project` file.** Replace `PROJECT_NAME` with the actual project folder name. Do not add, remove, or modify any `<nature>` entries — the file must contain exactly the two natures shown and no others.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <projectDescription>
-	<name><ProjectName></name>
+	<name>PROJECT_NAME</name>
 	<comment></comment>
 	<projects>
 	</projects>
@@ -690,7 +694,7 @@ encoding/<project>=UTF-8
 ```
 
 ## `library.descriptor` Requirements for a Static Library project
-** Use the following example `library.descriptor` in the project root ** Replace `<ProjectName>` with the actual project folder name.
+**Use the following example `library.descriptor` in the project root.**
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>

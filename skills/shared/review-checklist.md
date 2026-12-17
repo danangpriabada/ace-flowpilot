@@ -30,7 +30,7 @@ When a new REST API project is created, verify that:
 - `openapi.json` (or the requested `swagger.json`) defines the API operations and their unique `operationId` values.
 - `restapi.descriptor` contains a matching operation entry for every `operationId`, with the corresponding `<operationId>.subflow` implementation.
 - A subflow exists for every operation, and any subflow containing a Compute node has a corresponding `.esql` file with a matching module name.
-- The project includes the required `.project`, `.settings/org.eclipse.core.resources.prefs`, `restapi.descriptor`, and `gen/<ProjectName>.msgflow` files.
+- The project includes the required `.project`, `.settings/org.eclipse.core.resources.prefs`, `restapi.descriptor`, and `gen/PROJECT_NAME.msgflow` files, with `PROJECT_NAME` replaced by the actual project folder name.
 
 ### Project metadata — Policy projects
 - Any new Policy project contains the required metadata files.

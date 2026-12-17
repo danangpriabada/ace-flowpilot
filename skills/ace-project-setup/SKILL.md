@@ -25,6 +25,7 @@ Use this skill when the user asks to create or modify ACE Toolkit Application, R
 - Create the correct ACE Toolkit project type for the requested task.
 - Do not omit required Eclipse metadata files.
 - Use the validated `.project`, `.settings`, and descriptor structures from the shared guidance.
+- In XML templates, replace the literal `PROJECT_NAME` placeholder exactly once with the project folder name. Never wrap the project name in angle brackets or treat it as an XML element; output the final XML and stop.
 - For an exposed REST API, create a REST API project with an OpenAPI or Swagger definition and the matching implementation artifacts described in `skills/shared/ace-projects.md`.
 - If the request also includes message flow or Compute implementation work, continue with the relevant implementation skill after establishing the required project scaffolding.
 - If version-specific behavior matters and the ACE version is not known, ask the user.
